@@ -1,0 +1,48 @@
+MODULE Subjects;
+REQUIRE Students;
+CLASS Subject;
+
+name 'Предмет' = DATA STRING[100] (Subject);
+time 'Часы' = DATA NUMERIC (Subject);
+mark 'Оценка' = DATA INTEGER (Subject);
+
+spec 'Направление' = DATA Specialty(Subject);
+nameSpec 'Направление' (Subject sub) = name(spec(sub));
+
+
+subjectStudent = DATA Student (Subject);
+fullNameStudent 'Студент' (Subject sub) = fullName(subjectStudent(sub));
+
+
+course 'Курс' = DATA Courser(Subject);
+nameCourse 'Курс' (Subject sub) = name(course(sub));
+
+CONSTRAINT subjectStudent(Subject s) AND courser(subjectStudent(s)) != course(s)
+    CHECKED BY subjectStudent[Subject]
+    MESSAGE 'Студент не с этого курса';
+
+
+CONSTRAINT subjectStudent(Subject s) AND specialty(subjectStudent(s)) != spec(s)
+    CHECKED BY subjectStudent[Subject]
+    MESSAGE 'Студент не из этого направления'
+    ;
+FORM subjects 'Предметы' 
+    
+    
+    OBJECTS sub = Subject
+    PROPERTIES (sub) READONLY name, time
+    PROPERTIES (sub) NEWSESSION NEW, EDIT, DELETE
+
+    LIST Subject OBJECT sub;
+
+FORM subject 'Предмет'
+    
+    
+    OBJECTS sub = Subject PANEL
+    PROPERTIES (sub) name, time, nameSpec, nameCourse, fullNameStudent, mark
+    EDIT Subject OBJECT sub
+;
+    
+//WHEN SETCHANGED(mark(Subject s)) DO{
+//    NEW summ
+//}   

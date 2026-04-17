@@ -1,0 +1,2 @@
+MODULE Main;
+REQUIRE Students, Summary, Subjects, Analytics;

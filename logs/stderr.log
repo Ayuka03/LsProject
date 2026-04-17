@@ -1,0 +1,29 @@
+17 апр. 2026 00:35:20,684 ERROR SystemLogger - Failed to initialize tess4j. Add tess4j jar to classpath.
+17 апр. 2026 00:47:04,903 ERROR SystemLogger - Failed to initialize tess4j. Add tess4j jar to classpath.
+17 апр. 2026 00:50:52,547 ERROR SystemLogger - Failed to initialize tess4j. Add tess4j jar to classpath.
+17 апр. 2026 01:16:44,037 ERROR SystemLogger - Failed to initialize tess4j. Add tess4j jar to classpath.
+17 апр. 2026 01:24:10,054 ERROR SystemLogger - Failed to initialize tess4j. Add tess4j jar to classpath.
+17 апр. 2026 01:28:50,477 ERROR SystemLogger - Failed to initialize tess4j. Add tess4j jar to classpath.
+17 апр. 2026 01:30:08,206 ERROR SystemLogger - Failed to initialize tess4j. Add tess4j jar to classpath.
+17 апр. 2026 02:01:41,191 ERROR SystemLogger - Failed to initialize tess4j. Add tess4j jar to classpath.
+17 апр. 2026 02:03:38,877 ERROR SystemLogger - Failed to initialize tess4j. Add tess4j jar to classpath.
+17 апр. 2026 02:25:48,356 ERROR SystemLogger - Failed to initialize tess4j. Add tess4j jar to classpath.
+17 апр. 2026 02:28:18,187 ERROR StartLogger - Exception while starting logics instance: 
+java.lang.RuntimeException: [error]:	there is a circular dependency between required modules: Students <- Summary <- Analytics <- Students
+	at lsfusion.server.physics.dev.module.ModuleList.checkCycles(ModuleList.java:147)
+	at lsfusion.server.physics.dev.module.ModuleList.buildModuleGraphWithOrderDependencies(ModuleList.java:44)
+	at lsfusion.server.physics.dev.module.ModuleList.orderModules(ModuleList.java:37)
+	at lsfusion.server.logics.BusinessLogics.initModuleOrders(BusinessLogics.java:458)
+	at lsfusion.server.physics.dev.module.controller.init.InitModuleOrderTask.run(InitModuleOrderTask.java:13)
+	at lsfusion.server.base.task.Task.lambda$1(Task.java:151)
+	at lsfusion.server.base.controller.thread.ExecutorFactory.lambda$0(ExecutorFactory.java:183)
+	at lsfusion.base.BaseUtils.executeWithTimeout(BaseUtils.java:2323)
+	at lsfusion.server.base.controller.thread.ExecutorFactory.executeWithTimeout(ExecutorFactory.java:180)
+	at lsfusion.server.base.task.Task.proceed(Task.java:150)
+	at lsfusion.server.base.task.Task$1.aspectRun(Task.java:107)
+	at lsfusion.server.base.controller.thread.ExecutorFactory$AspectRunnable.run(ExecutorFactory.java:510)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:834)
+	at lsfusion.server.base.controller.thread.ExecutorFactory$ClosableDaemonThreadFactory$ClosableThread.run(ExecutorFactory.java:592)
+17 апр. 2026 02:35:35,397 ERROR SystemLogger - Failed to initialize tess4j. Add tess4j jar to classpath.

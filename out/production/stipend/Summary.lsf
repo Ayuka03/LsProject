@@ -1,0 +1,115 @@
+MODULE Summary;
+
+REQUIRE Students, Subjects;
+
+CLASS Summary;
+
+student = DATA Student (Summary) NONULL DELETE;
+subject = DATA Subject (Summary) NONULL DELETE;
+
+markSummary 'Оценка' = DATA INTEGER (Summary);
+
+
+course 'Курс' = DATA Courser(Summary);
+nameCourse 'Курс' (Summary sum) = name(course(sum));
+
+
+filterCourse = DATA LOCAL INTEGER();
+nameFilterCourse 'Курс' = filterCourse();
+
+filterSpecial = DATA LOCAL Specialty();
+nameFilterSpecial 'Направление' = name(filterSpecial());
+
+nameStudent 'Студент' (Summary sum) = fullName(student(sum));
+nameSubject 'Предмет' (Summary sum) = name(subject(sum));
+
+specialty 'Направление' = DATA Specialty (Summary);
+nameSpecial 'Направление' (Summary s) = name(specialty(s));
+
+CONSTRAINT student(Summary sum) AND courser(student(sum)) != course(sum)
+    CHECKED BY student[Summary]
+    MESSAGE 'Студент не с этого курса';
+
+
+CONSTRAINT student(Summary sum) AND specialty(student(sum)) != specialty(sum)
+    CHECKED BY student[Summary]
+    MESSAGE 'Студент не из этого направления'
+    ;
+
+
+
+
+FORM summaries 'История оценок'
+    OBJECTS s = Specialty
+    OBJECTS sum = Summary
+    PROPERTIES (sum) READONLY nameStudent, nameSubject, nameCourse, markSummary
+    PROPERTIES (sum) NEWSESSION NEW, EDIT, DELETE
+
+   
+
+    LIST Summary OBJECT sum
+;
+
+
+FORM summary 'Выставить оценку'
+    PROPERTIES () nameFilterCourse, nameFilterSpecial
+    OBJECTS s = Student
+    OBJECTS sum = Summary PANEL
+    PROPERTIES (sum)
+    nameSubject,
+        nameSpecial,
+        nameCourse,
+        nameStudent, markSummary
+//    PROPERTIES(sum) ON CHANGE mark 
+        
+
+    EDIT Summary OBJECT sum
+//    FILTERS
+//        course(s) == filterCourse() OR NOT filterCourse(),
+//        specialty(s) == filterSpecial() OR NOT filterSpecial()
+;
+
+EXTEND FORM subject
+    PROPERTIES () nameFilterCourse, nameFilterSpecial
+
+    OBJECTS s = Student
+
+    PROPERTIES (s)
+    fullName,
+        fullSpecial
+
+    LIST Student OBJECT s
+
+    FILTERS
+        courser(s) == filterCourser() OR NOT filterCourser(),
+        specialty(s) == filterSpecial() OR NOT filterSpecial()
+;
+
+DESIGN subject {
+    NEW filters {
+        caption = 'Фильтры';
+        horizontal = TRUE;
+
+        MOVE PROPERTY(nameFilterCourse());
+        MOVE PROPERTY(nameFilterSpecial());
+    }
+
+    MOVE BOX(s) {
+        fill = 1;
+    }
+
+    MOVE TOOLBARBOX;
+}
+
+NAVIGATOR {
+    NEW FOLDER marks 'Электронный дневник' WINDOW toolbar {
+
+        NEW FOLDER catalog 'База'{
+            NEW students;
+            NEW subjects;
+            NEW specialties;
+        }
+
+        NEW summaries;
+    }
+}

@@ -1,0 +1,18 @@
+MODULE Specialty;
+
+CLASS Specialty;
+
+name 'Название направления' = DATA STRING[100] (Specialty);
+
+FORM specialties 'Направления'
+    OBJECTS sp = Specialty
+    PROPERTIES(sp) READONLY name
+    PROPERTIES(sp) NEWSESSION NEW, EDIT, DELETE
+    LIST Specialty OBJECT sp
+;
+
+FORM specialty 'Направление'
+    OBJECTS sp = Specialty PANEL
+    PROPERTIES(sp) name
+    EDIT Specialty OBJECT sp
+;

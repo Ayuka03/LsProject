@@ -1,0 +1,7 @@
+15 апр. 2026 19:48:37,976  -  -  ERROR SQLLogger - org.postgresql.jdbc.PgStatement@50756c76 ОШИБКА: неверный синтаксис для типа bigint: "ПИ"
+15 апр. 2026 23:12:57,072  -  -  ERROR SQLLogger - org.postgresql.jdbc.PgStatement@6eb17ec8 ОШИБКА: столбец "_deleted_summary_special_summary" отношения "_auto_summary_summary" уже существует
+16 апр. 2026 01:33:27,077  -  -  ERROR SQLLogger - org.postgresql.jdbc.PgStatement@8851ce1 ОШИБКА: столбец "_deleted_summary_specialty_summary" отношения "_auto_summary_summary" уже существует
+16 апр. 2026 04:02:10,880  -  -  ERROR SQLLogger - org.postgresql.jdbc.PgStatement@fab35b1 ОШИБКА: столбец "_deleted_students_course_student" отношения "_auto_students_student" уже существует
+16 апр. 2026 04:02:10,890  -  -  ERROR SQLLogger - org.postgresql.jdbc.PgStatement@48528634 ОШИБКА: столбец "_deleted_summary_specialty_summary" отношения "_auto_summary_summary" уже существует
+16 апр. 2026 21:47:31,674  -  -  ERROR SQLLogger - org.postgresql.jdbc.PgStatement@6b2e46af ОШИБКА: столбец "_deleted_students_course_student" отношения "_auto_students_student" уже существует
+17 апр. 2026 01:16:35,415  -  -  ERROR SQLLogger - org.postgresql.jdbc.PgStatement@146dcfe6 ОШИБКА: столбец "_deleted_summary_mark_summary" отношения "_auto_summary_summary" уже существует

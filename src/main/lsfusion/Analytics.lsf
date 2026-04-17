@@ -1,0 +1,40 @@
+MODULE Analytics;
+
+REQUIRE Summary, Students, Subjects;
+
+CLASS Analytics;
+sumMarks =
+    GROUP SUM markSummary(s) BY student(s);
+
+countMarks =
+    GROUP SUM 1 BY student(s);
+studentAn = DATA Summary;
+avgMark(Student st) =
+    sumMarks(st) / countMarks(st);
+bonus(Student s) =
+    IF granted(s) AND avgMark(s) > 4.5 THEN 1000 ELSE 0;
+
+discount(Student s) =
+    IF NOT granted(s) AND avgMark(s) > 4.5 THEN 10 ELSE 0;
+
+FORM analytics 'Журнал'
+
+    OBJECTS sum = Summary PIVOT 
+    
+
+    PROPERTIES (sum) nameStudent, nameSubject,
+    student,
+        subject,
+        markSummary
+
+    PIVOT sum 'Table' SUM NOSETTINGS 
+    ROWS nameStudent(sum)
+    COLUMNS  nameSubject(sum)
+    MEASURES markSummary(sum)
+    FILTERS markSummary(sum)
+
+;
+
+NAVIGATOR {
+    NEW analytics;
+}

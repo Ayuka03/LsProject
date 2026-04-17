@@ -1,0 +1,96 @@
+MODULE Students;
+
+REQUIRE Utils, Specialty;
+
+CLASS Courser{
+    first 'Первый',
+    second 'Второй',
+    third 'Третий',
+    fourth 'Четвертый'
+}
+name 'Курс' (Courser s) = staticCaption(s);
+courser 'Курс' = DATA Courser(Student);
+nameCourser 'Курс' (Student s) = name(courser(s));
+
+CLASS Student;
+
+
+filterCourser 'Курс' = DATA LOCAL Courser();
+nameFilterCourser 'Курс' = name(filterCourser());
+
+firstName 'Имя' = DATA STRING[20] (Student);
+lastName 'Фамилия' = DATA STRING[20] (Student);
+middleName 'Отчество' = DATA STRING[20] (Student);
+
+granted 'Бюджет' = DATA BOOLEAN (Student);
+groupNumber 'Номер группы' = DATA INTEGER (Student);
+
+
+
+specialty 'Направление' = DATA Specialty (Student);
+nameSpecial 'Направление' (Student s) = name(specialty(s));
+
+
+filterSpecial = DATA LOCAL Specialty();
+nameFilterSpecial 'Направление' = name(filterSpecial());
+
+
+
+
+fullSpecial 'Направление подготовки' (Student s) =
+    nameSpecial(s) + '-';
+
+fullName 'Полное имя' (Student s) =
+    lastName(s) + ' ' + firstName(s);
+
+
+FORM students 'Студенты'
+    PROPERTIES () nameFilterSpecial, nameFilterCourser
+    OBJECTS s = Student
+    PROPERTIES (s) lastName, firstName, middleName, granted, nameSpecial,  groupNumber, nameCourser
+    PROPERTIES (s) NEWSESSION NEW, EDIT, DELETE
+    LIST Student OBJECT s
+    ORDERS lastName(s)
+    FILTERS specialty(s) == filterSpecial() OR NOT filterSpecial(),
+        courser(s) == filterCourser() OR NOT filterCourser()
+
+
+;
+
+DESIGN students{
+    NEW filters{
+        caption = 'Фильтры';
+        horizontal = TRUE;
+        MOVE PROPERTY (nameFilterCourser());
+        
+        MOVE PROPERTY (nameFilterSpecial());
+
+    }
+    MOVE BOX(s){
+        fill = 1;
+    }
+    MOVE TOOLBARBOX ;
+}
+
+
+FORM student 'Студент'
+    OBJECTS s = Student PANEL
+    PROPERTIES (s) lastName, firstName, middleName, granted, nameSpecial, nameCourser, groupNumber
+    EDIT Student OBJECT s
+;
+
+EXTEND FORM specialty
+
+    OBJECTS s 'Студенты данного направления' = Student
+
+    PROPERTIES (s) READONLY 
+    fullName,
+        nameCourser,
+        groupNumber,
+        granted
+
+    LIST Student OBJECT s
+
+    FILTERS
+        specialty(s) == sp
+;
